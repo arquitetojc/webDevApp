@@ -1,0 +1,23 @@
+1. JetBrains. (n.d.). PyCharm. https://www.jetbrains.com/pycharm/
+
+2. Google Fonts. (n.d.). Sofia. https://fonts.google.com/specimen/Sofia
+
+3. Google Fonts. (n.d.). Google Fonts. https://fonts.google.com/
+
+4. Google Fonts. (n.d.). Fredoka. https://fonts.google.com/specimen/Fredoka
+
+5. How to - Mobile Navigation Menu. W3Schools. (n.d.) https://www.w3schools.com/howto/howto_js_mobile_navbar.asp
+
+6. Line Awesome. (n.d.). Line Awesome. https://icons8.com/line-awesome
+
+7. Accessibility Skip links. W3Schools. (n.d.). https://www.w3schools.com/accessibility/accessibility_skip_links.php
+
+8. CSS overflow-x Property. W3Schools. (N.d.). https://www.w3schools.com/cssref/css3_pr_overflow-x.php
+
+9. GeeksforGeeks. (2026, March 27). Validate email address using regexp in JavaScript. https://www.geeksforgeeks.org/javascript/how-to-validate-email-address-using-regexp-in-javascript/ 
+
+10. JavaScript Dates. W3Schools. (n.d.) https://www.w3schools.com/js/js_dates.asp
+
+11. MozDevNet. (n.d.-a). Web. MDN Blog RSS. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date 
+
+12. MozDevNet. (n.d.-a). Web. MDN Blog RSS. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Representing_dates_times 

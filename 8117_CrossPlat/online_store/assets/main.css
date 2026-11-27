@@ -1,0 +1,378 @@
+/*
+ * Student Name: Jose-Claudio Oliveira Jr
+ * Student ID: 041 008 759
+ * Course: CST8117 - Cross-Platform Web Design
+ * Semester: Fall/2026
+ * Assignment: Online Store
+ * Date Submitted: 11/Nov/2026
+ */
+
+@import url('https://fonts.googleapis.com/css?family=Fredoka|Sofia|Google+Sans|Courier+Prime');
+
+/* Defining colour palette */
+:root {
+    --primary: #FF5A36;
+    --primary-light: #F0BEB0;
+    --secondary: #6BAB90;
+    --porcelain: #FEFDF9;
+    --card: #FFF0EA;
+    --dark-grey: #20252B;
+    --grey: #69727D;
+    --light-grey: #D8D5CE;
+}
+
+
+
+/* Defining Fonts */
+p, h4, li, a {
+    font-family: 'Google Sans', sans-serif;
+}
+h1, h2, h3 {
+    font-family: 'Sofia', serif;
+}
+figcaption {
+    font-family: 'Courier Prime', monospace;
+}
+.page-title a {
+    font-family: 'Sofia', serif;
+}
+
+
+
+* {box-sizing: border-box;}
+body {
+    margin: 0;
+    padding: 0 2rem;
+    background-color: #fff5ee;
+    color: var(--dark-grey);
+}
+
+/* the navigation bars */
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.main-nav a{
+    color: var(--dark-grey);
+    text-decoration: none;
+    margin: 0 0.5rem;
+}
+.main-nav a:hover {
+    color: var(--primary);
+}
+.nav-icon {
+    /* WCAG 2.5.5 Target Size (Enhanced) [Level AAA] (ideal size 44px) */
+    width: 44px;
+    height: 44px;
+}
+.small-icon {
+    width: 67px;
+    height: 67px;
+}
+.hamburger {
+    display: none;
+}
+
+
+
+
+/* Search bar */
+.search-bar {
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--light-grey);
+    border-radius: 20px;
+    background-color: var(--porcelain);
+    display: flex;
+    box-sizing: border-box;
+    height: 2rem;
+}
+
+.hero {
+    margin: 0;
+    float: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+figure {
+    float: left;
+    width: 12rem;
+    display: flex;
+    margin: 0 1rem 2rem 0;
+    flex-direction: column;
+}
+figcaption {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+}
+
+.form {
+    border: 1px solid var(--light-grey);
+    border-radius: 1rem;
+    height: 25rem;
+    width: 80%;
+}
+
+
+main {
+    max-width: 80%;
+    margin: 0.4rem auto;
+    padding: 1.5rem 3rem;
+    background-color: var(--porcelain);
+    border: 1px solid var(--light-grey);
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+main h2 {
+    margin: 0 0.2rem;
+    color: var(--secondary)
+}
+
+header {
+    max-width: 90%;
+    margin: 0 auto;
+    padding: 0 0.1rem;
+}
+header h4 {
+    padding: 0;
+    margin: auto;
+}
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* from W3School - Flex, Navigation bar, */
+.page-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.brand {}
+.brand h1 {
+    margin: 0;
+}
+.brand a {
+    display:flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+/*The skip to content hidden config*/
+.skip-link {
+    position: absolute;
+    color: #fff5ee;
+    z-index: -100;
+    overflow: hidden;
+}
+.skip-link:focus {
+    top: 4rem;
+    right: 2em;
+    color: var(--primary);
+}
+.cart-icon {
+    width: 2rem;
+    height: 2rem;
+}
+
+.page-title h2 {
+    margin: 0.3rem 0 0;
+}
+
+h1 {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 2.8rem;
+}
+hgroup {
+    position: absolute;
+    inset-inline: 15%;
+    top: 8rem;
+    z-index: 10;
+    padding: 1.25rem 2rem 1rem 2rem;
+    width: 50%;
+    color: var(--grey);
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 2px solid var(--light-grey);
+    border-radius: 0.8rem;
+}
+a {
+    text-decoration: none;
+}
+.vert-img {
+    width: 12rem;
+    height: 16rem;
+    margin-right: 1rem;
+    border-radius: 1rem;
+    object-fit: fill;
+}
+/* FOOTER */
+footer {
+    max-width: 80%;
+    margin: 0.5rem auto 0;
+    padding: 1rem 2rem;
+}
+.footer-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 4rem;
+}
+.footer-columns ul {
+    list-style: none;
+}
+.footer-nav {
+    display: flex;
+}
+.footer-copy {
+    margin: 2rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--secondary);
+    text-align: center;
+}
+.footer-columns a{
+    color: var(--dark-grey);
+    text-decoration: none;
+    margin: 0 0.5rem;
+}
+.footer-columns a:hover {
+    color: var(--primary);
+}
+
+address {
+    text-align: right;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+address p {
+    margin: 0;
+}
+
+
+
+@media (max-width: 500px) {
+
+    body { padding: 0; }
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background-color: #fff5ee;
+    border-bottom: 1px solid var(--light-grey);
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+.page-title h4 {display: none;}
+.main-nav {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 3.5rem;
+    background-color: #fff5ee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--light-grey);
+    z-index: 99;
+}
+
+/* 6.5 - columns to display CALL-TO-ACTION on the bottom of the page*/
+
+footer {max-width: 100%;}
+.footer-copy {padding-bottom: 4rem;}
+.footer-columns {
+    gap: 0;
+
+}
+.footer-nav {
+    display: none;
+    position: fixed;
+    bottom: 3.5rem;
+    width: 100%;
+    background-color: var(--secondary);
+    padding-left: 1rem;
+    margin-left: -2rem;
+    border-top: 1px solid var(--light-grey);
+}
+.footer-social {display: none;}
+/* 6.3 - hamburguer menu*/
+/* source: https://www.w3schools.com/howto/howto_js_mobile_navbar.asp */
+    .hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        background-color: var(--light-grey);
+        height: 3.5rem;
+        width: 3.5rem;
+        z-index: 100;
+    }
+    .hamburger-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+.cart-icon {
+    position: fixed;
+    top: 1rem;
+    right: 0;
+    z-index: 100;
+}
+.search-bar {
+    max-width: 8rem;
+    padding: .1rem;
+    align-items: center;
+}
+
+
+
+body {padding: 0;}
+h1 {font-size: 1.8rem;}
+main {
+    border-radius: 0;
+    max-width: 100%;
+    padding: 1rem;
+}
+.main-nav a {
+    margin-right: 1rem;
+}
+
+hgroup {width: 50%; top:14rem;}
+
+
+    .footer-columns {
+        grid-template-columns: 1fr;
+    }
+    .skip-link:focus { right: 0;}
+}
+
+
+
+
+/* 6.1 - Medium devices (landscape phones, 500px and up) */
+@media (min-width: 500px) and (max-width: 959px) {
+/* We do not need to consider tablets at this time for this assignment. */
+}
+
+
+/* 6.1 - Large devices (desktops, 960px and up) */
+@media (min-width: 960px) {
+/* only mobile will be set. otherwise it will be desktop - not a mobile-first code */
+}
+

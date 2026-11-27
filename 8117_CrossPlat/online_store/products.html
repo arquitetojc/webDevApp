@@ -1,0 +1,138 @@
+<!--
+  -- Student Name: Jose-Claudio Oliveira Jr
+  -- Student ID: 041 008 759
+  -- Course: CST8117 - Cross-Platform Web Design
+  -- Semester: Fall/2026
+  -- Assignment: Online Store
+  -- Date Submitted: 11/Nov/2026
+  -->
+<!doctype html>
+<html lang="en-CA">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="keywords" content="Algonquin College, CST8117, Online Store">
+      <title>Capybara-Store</title>
+      <script src="assets/scripts.js" defer></script>
+      <link rel="stylesheet" href="assets/main.css">
+      <link rel="stylesheet" href="assets/products.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css">
+  </head>
+  <body>
+    <same-header></same-header>
+
+    <main>
+      <h1>Products</h1>
+
+      <!-- Top filters & pagination -->
+      <div class="sub-nav">
+        <div class="pagination">
+          <button type="sec-btn">Previous</button>
+          <button type="sec-btn">1</button>
+          <button type="sec-btn">2</button>
+          <button type="sec-btn">3</button>
+          <button type="sec-btn">Next</button>
+        </div>
+
+        <!-- Filter Group -->
+        <div class="filter-group">
+          <button class="sec-btn active" data-filter="all">All</button>
+          <button class="sec-btn" data-filter="populars">Populars</button>
+          <button class="sec-btn" data-filter="clearance">Clearance</button>
+          <button class="sec-btn" data-filter="releases">New Releases</button>
+        </div>
+
+        <!-- Sort Dropdown / Button -->
+        <div class="sort-group">
+          <div class="sort-select-wrapper">
+            <svg class="sort-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5h10M11 9h7M11 13h4M3 17l3 3 3-3M6 18V4"/></svg>
+            <select class="sort-select" aria-label="Sort by">
+              <option value="alphabetical">A->Z</option>
+              <option value="reverse-alphabetical">Z->A</option>
+              <option value="price-up">Price (cheapeast first)</option>
+              <option value="price-down">Price (premium first)</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="all-products">
+        <!-- sequnce of 9 products -->
+
+        <div class="card">
+          <img src="img/fidget_magnetic-square.png" alt="fidget toy magnetic" title="fidget">
+          <!-- Photos from real products, taken 11/OCT/2026 from personal repository-->
+          <a href="product.html"><h3>Magnetic</h3></a>
+          <p class="price">$4.49</p>
+          <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <img src="img/fidget_articulated-animal.png" alt="fidget artuculated animal" title="fidget">
+          <!-- Photos from real products, taken 11/OCT/2026 from personal repository-->
+          <a href="product.html"><h3>Snail</h3></a>
+          <p class="price">$3.64</p>
+          <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <img src="img/fidget_keychain.png" alt="fidget toy keychain" title="fidget">
+          <!-- Photos from real products, taken 11/OCT/2026 from personal repository-->
+          <a href="product.html"><h3>Keychain</h3></a>
+          <p class="price">$2.13</p>
+          <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <img src="img/fidget_btm-printB.png" alt="fidget toy click" title="fidget">
+          <!-- Photos from real products, taken 02/OCT/2026 from personal repository-->
+          <a href="product.html"><h3>Click</h3></a>
+          <p class="price">$1.99</p>
+          <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <img src="img/fidget_sun-sensorial.png" alt="fidget toy sun" title="fidget">
+          <!-- Photos from real products, taken 02/OCT/2026 from personal repository-->
+          <a href="product.html"><h3>Sun</h3></a>
+          <p class="price">$3.92</p>
+          <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <img src="img/fidget_btm-animals.png" alt="fidget toy animals" title="fidget">
+          <!-- Photos from real products, taken 02/OCT/2026 from personal repository-->
+          <a href="product.html"><h3>Animals</h3></a>
+          <p class="price">$7.19</p>
+          <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <img src="img/fidget_spin_axis.png" alt="fidget toy spin" title="fidget">
+          <!-- Photos from real products, taken 02/OCT/2026 from personal repository-->
+          <a href="product.html"><h3>Spin</h3></a>
+          <p class="price">$2.99</p>
+          <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <img src="img/fidget_press_rubber.png" alt="fidget toy rubber" title="fidget">
+          <!--        Photos from real products, taken 02/OCT/2026 from personal repository-->
+          <a href="product.html"><h3>Rubber</h3></a>
+          <p class="price">$3.12</p>
+          <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <img src="img/fidget_popit-animal.png" alt="fidget popit animals" title="fidget">
+          <!--        Photos from real products, taken 02/OCT/2026 from personal repository-->
+          <a href="product.html"><h3>Popit</h3></a>
+          <p class="price">$2.17</p>
+          <button type="button">Add to Cart</button>
+        </div>                                  
+      </section>
+    </main>
+    <same-footer></same-footer>
+  </body>
+</html>

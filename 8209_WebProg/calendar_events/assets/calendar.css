@@ -1,0 +1,62 @@
+/*
+ * Student Name: Jose-Claudio Oliveira Jr
+ * Student ID: 041 008 759
+ * Course: CST8209 - Web Programming I
+ * Semester: Fall/2026
+ * Assignment: 3 (Calendar of Events - Part 3)
+ * Date Submitted: 26 Nov 2026
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto');
+
+:root {
+  font-family: 'Roboto Condensed', sans-serif;
+}
+#calendar, table {
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+  width:80%;
+}
+th {
+  border-style:solid;
+  border-width:1px;
+  margin:10px;
+  padding:10px;
+}
+.day {
+  border-style:solid;
+  border-width:1px;
+  margin:10px;
+  padding:10px;  
+}
+.today {
+  background-color:palegreen;
+}
+.weekend {
+  color:gray;
+}
+fieldset {
+  border: 1px solid #ccc;
+  margin-left:auto;
+  margin-right:auto;
+  padding: 10px;
+  width:60%;
+}
+
+small {
+  border: 1px solid #d6d8db;
+  background-color: #e2e3e5;
+  padding: 5px;  
+  border-radius: 5px;
+  vertical-align: top;
+  margin-left: 10px;
+}
+#formMsg {
+  border: 1px solid #d6d8db;
+  border-radius: 5px;
+  background-color: #e2e3e5;
+  padding: 10px;
+  font-weight: bold;
+  text-align: center;
+}

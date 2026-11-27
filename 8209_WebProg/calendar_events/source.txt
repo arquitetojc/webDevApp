@@ -1,0 +1,7 @@
+Excel. (n.d.). Microsoft. https://excel.cloud.microsoft/en-us/
+Editorial Team. (10 Oct 2026). Guru99. https://www.guru99.com/test-planning.html
+GeeksforGeeks. (20 Jun 2026). Test Plan - Software testing. https://www.geeksforgeeks.org/software-testing/test-plan-software-testing/
+GeeksforGeeks. (15 Jul 2025). Form Validation using jQuery. https://www.geeksforgeeks.org/jquery/form-validation-using-jquery/
+JetBrains. (n.d.). PyCharm. https://www.jetbrains.com/pycharm/
+MozDevNet. (n.d.). Web. MDN Blog RSS. https://developer.mozilla.org/en-US/docs/Web/API/Document
+w3schools. (n.d.). Project - Form Validation. https://www.w3schools.com/js/js_project_form_validation.asp

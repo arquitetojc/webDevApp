@@ -1,0 +1,42 @@
+<!--
+  -- Student Name: Jose-Claudio Oliveira Jr
+  -- Student ID: 041 008 759
+  -- Course: CST8209 - Web Programming I
+  -- Semester: Fall/2026
+  -- Assignment: 3 (Calendar of Events - Part 3)
+  -- Date Submitted: 26 Nov 2026
+  -->
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <script src="assets/jquery-4.1.0.min.js"></script>
+    <link rel="stylesheet" href="assets/calendar.css">
+    <script src="assets/form.js"></script>
+  </head>
+  <body>
+    <div id="calendar"></div>
+    <form id="eventForm">
+      <fieldset>
+        <legend>Event Details</legend>
+          <p>
+          <label for="eventTitle">Event Title:</label>
+            <input type="text" id="eventTitle" name="event-Title">
+          </label>
+          </p><p>
+          <label for="dateInput">Event Date:</label>
+            <input type="date" id="dateInput" name="date-Input">
+          </label>
+          </p><p>
+            <label for="EventDescription">Event Description:<br>
+        <textarea id="EventDescription" name="Event-Description"></textarea></label>
+          </p>
+        <button type="submit" id="addEventButton">Submit</button>
+        <button type="button" id="removeEventButton">Clear</button>  
+
+      </fieldset>
+    </form> 
+  </body>
+  
+  <script src="assets/calendar.js" defer></script>
+</html>
