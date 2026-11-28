@@ -29,6 +29,10 @@ It also populates the author’s **academic portfolio** and is released under an
 
 Educational License – This work is intended for learning and academic purposes. It may be used, studied, and adapted for educational activities with appropriate attribution.
 
+## References
+
+to be updated following APA style before final submission.
+
 ---
 
 *Developed as part of the 8279 Python Program – Module 8*
