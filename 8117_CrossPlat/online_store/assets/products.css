@@ -4,7 +4,7 @@
  * Course: CST8117 - Cross-Platform Web Design
  * Semester: Fall/2026
  * Assignment: Online Store
- * Date Submitted: 13/Oct/2026
+ * Date Submitted: 30/Nov/2026
  */
 
 .featured-products h2 {
@@ -34,8 +34,8 @@
 .card {
     text-align: center;
     border: 1px solid var(--light-grey);
-    border-radius: 12px;
-    margin: auto;
+    border-radius: 2rem 0.3rem 2rem 0.3rem;
+    margin: 1rem auto;
     padding: 1rem;
     background-color: var(--card);
 }
@@ -86,6 +86,45 @@ button:hover {
     border: 1px solid var(--porcelain);
     cursor: pointer;
 }
+
+/* New hamburguer */
+.hamburger,
+.hamburger:hover {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: var(--light-grey);
+    color: inherit;
+    box-shadow: none;
+}
+.cart-control,
+.cart-control:hover {
+    padding: 0.2rem 0.35rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--secondary);
+    box-shadow: none;
+}
+.cart-control:hover {
+    color: var(--primary);
+}
+.cart-control:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+.cart-quantity {
+    display: inline-block;
+    min-width: 1.5rem;
+    text-align: center;
+}
+.cart-feedback {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--secondary);
+    font-size: 0.85rem;
+}
+
 .sec-btn {
     padding: 0.3rem 1.2rem;
     border-radius: 20px;
@@ -98,51 +137,59 @@ button:hover {
     border: 1px solid var(--primary);
     background-color: var(--primary-light);
 }
+.sec-btn.active {
+    background-color: var(--secondary);
+    color: var(--porcelain) !important;
+}
 .pagination {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
 }
 .pagination button {
-    margin: 0 0.5rem;
+    margin: 0;
+}
+.pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
 }
 .sub-nav {
     display: flex;
-    justify-content: right;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     margin: 0.5rem 0 1rem;
 }
 @media (max-width: 500px) {
     .sub-nav {
-        display: unset;
+        flex-direction: column;
+        align-items: stretch;
     }
+    .pagination,
+    .filter-group { justify-content: center; }
+    .sort-group { align-self: center; }
 }
 .filter-group {
     display: flex;
     justify-content: center;
-    margin-left: 2rem;
+    flex-wrap: wrap;
+    gap: 0.25rem;
 }
 .sort-group {
     justify-content: center;
     display: flex;
     align-items: center;
-    margin-left: 2rem;
+    margin-left: 0;
     border: 1px solid #e5e7eb;
     border-radius: 20px;
     padding: 0 12px;
 }
-.card-product {
-    display: flex;
-}
-.card-display {
-    display: block;
-    border: 1px solid;
-    border-radius: 1rem;
-    padding: 2rem;
-    margin-right: 2rem;
-}
-.card-description {
-    width: 50%;
-    display: block;
-    float: right;
+
+.product-image {
+    max-height: 30rem;
+    object-fit: contain;
 }
 
 /* Icons8 style for star-review */
@@ -168,14 +215,14 @@ button:hover {
     width: 15%; 
 }
 .cart-description { 
-    width: 50%; 
+    width: 40%; 
 }
 .cart-qtde        { 
-    width: 10%; 
+    width: 15%; 
     text-align: right;
 }
 .cart-price       { 
-    width: 25%; 
+    width: 20%; 
 }
 
 .cart-table th {
@@ -188,8 +235,22 @@ button:hover {
     padding: 12px;
     border-bottom: 1px solid var(--light-grey);
 }
-.cart-table img {
+.cart-table img.cart-thumbnail {
+    width: 5rem;
     height: 5rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 0.75rem;
+}
+
+@media (max-width: 500px) {
+    .cart-table .cart-description-column {display: none;}
+    .cart-thumb {width: 18%;}
+    .cart-item {width: 27%;}
+    .cart-qtde {width: 30%;}
+    .cart-price {width: 25%;}
+    .cart-table th,
+    .cart-table td {padding: 8px 4px;}
 }
 .cart-total {
     background-color: var(--grey);
