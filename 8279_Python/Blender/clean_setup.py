@@ -1,3 +1,12 @@
+"""
+Written by: Jose-Claudio
+Date: 28 Nov 2026
+
+CST8279 | Final Assignment
+
+Exploring Python in Blender
+"""
+
 import bpy
 import math
 import os
@@ -6,9 +15,7 @@ from mathutils import Vector
 # 1 - Clean it all.
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete()
 
-# ============================================================
-# PARAMETERS
-# ============================================================
+# PARAMETERS -------------
 
 # Land (meters)
 LAND_LENGTH = 12.0
@@ -46,10 +53,7 @@ RENDER_X = 1920
 RENDER_Y = 1080
 RENDER_PERCENTAGE = 100
 
-
-# ============================================================
 # LAND (origin at the corner, no bpy.ops needed)
-# ============================================================
 
 def create_land():
     mesh = bpy.data.meshes.new("Ground_Land")
@@ -62,10 +66,7 @@ def create_land():
     bpy.context.collection.objects.link(plane)
     return plane
 
-
-# ============================================================
 # CAMERA
-# ============================================================
 
 def create_camera():
     location = Vector((LAND_LENGTH / 2, -CAMERA_DISTANCE, CAMERA_HEIGHT))
@@ -86,10 +87,7 @@ def create_camera():
     bpy.context.scene.camera = camera
     return camera
 
-
-# ============================================================
-# DOF TEST BOXES
-# ============================================================
+# DOF TEST BOXES (temp test objects to visualize depth of field)
 
 def make_material(name, color):
     mat = bpy.data.materials.new(name)
@@ -113,10 +111,7 @@ def create_dof_test_boxes(camera):
         box.name = name
         box.data.materials.append(make_material(name + "_Material", color))
 
-
-# ============================================================
-# HDRI WORLD
-# ============================================================
+# HDRI WORLD ---------
 
 def setup_hdri():
     path = bpy.path.abspath(HDRI_PATH)
@@ -153,10 +148,7 @@ def setup_hdri():
     links.new(env.outputs["Color"], background.inputs["Color"])
     links.new(background.outputs["Background"], output.inputs["Surface"])
 
-
-# ============================================================
-# RENDER
-# ============================================================
+# RENDER -----------
 
 def configure_render():
     scene = bpy.context.scene
@@ -169,10 +161,7 @@ def configure_render():
     scene.unit_settings.system = 'METRIC'
     scene.view_settings.view_transform = 'AgX'
 
-
-# ============================================================
-# MAIN
-# ============================================================
+# MAIN ---------
 
 def main():
     create_land()

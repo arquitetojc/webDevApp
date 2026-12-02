@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVEVA PI Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem auto; padding: 0 1rem; max-width: 1200px; background: #f6f8fa; color: #1f2328; }
+    .controls { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    select, button { padding: 0.5rem 0.75rem; font-size: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1rem; }
+    .card { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 1rem; }
+    .val { font-size: 1.6rem; font-weight: 700; margin: 0.4rem 0; }
+    .meta { color: #57606a; font-size: 0.875rem; }
+    .chart { display: block; width: 100%; height: auto; margin-top: 0.75rem; overflow: visible; }
+    .chart-grid { stroke: #d8dee4; stroke-width: 1; }
+    .chart-line { fill: none; stroke: #0969da; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .chart-point { fill: #0969da; }
+    .chart-label { fill: #57606a; font: 12px system-ui, sans-serif; }
+    .empty-history { margin: 1rem 0 0; color: #57606a; font-size: 0.875rem; }
+  </style>
+</head>
+<body>
+  <h1>NuGreen Equipment Telemetry</h1>
+
+  <div class="controls">
+    <label for="equipSelect"><strong>Equipment:</strong></label>
+    <select id="equipSelect"></select>
+    <button id="refreshBtn" type="button">Refresh Now</button>
+    <span id="statusText" class="meta" role="status" aria-live="polite"></span>
+  </div>
+
+  <div id="cards" class="grid"></div>
+
+  <script>
+    const HISTORY_WINDOW_MS = 6 * 60 * 60 * 1000;
+    const equipSelect = document.getElementById("equipSelect");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const statusText = document.getElementById("statusText");
+    const cardsContainer = document.getElementById("cards");
+
+    function addText(parent, tagName, className, text) {
+      const element = document.createElement(tagName);
+      if (className) element.className = className;
+      element.textContent = text;
+      parent.appendChild(element);
+      return element;
+    }
+
+    function createHistoryChart(recorded, name, uom) {
+      const svgNamespace = "http://www.w3.org/2000/svg";
+      const chart = document.createElementNS(svgNamespace, "svg");
+      chart.setAttribute("class", "chart");
+      chart.setAttribute("viewBox", "0 0 640 190");
+      chart.setAttribute("role", "img");
+      chart.setAttribute("aria-label", `${name} history over the last 6 hours`);
+
+      const now = Date.now();
+      const windowStart = now - HISTORY_WINDOW_MS;
+      const validPoints = recorded
+        .map(point => ({ timestamp: new Date(point.Timestamp).getTime(), value: Number(point.Value) }))
+        .filter(point => Number.isFinite(point.timestamp) && Number.isFinite(point.value)
+          && point.timestamp >= windowStart && point.timestamp <= now)
+        .sort((a, b) => a.timestamp - b.timestamp);
+
+      if (validPoints.length === 0) return null;
+
+      const title = document.createElementNS(svgNamespace, "title");
+      title.textContent = `${name} over the last 6 hours${uom ? ` (${uom})` : ""}`;
+      chart.appendChild(title);
+
+      const left = 54;
+      const right = 628;
+      const top = 12;
+      const bottom = 154;
+      const values = validPoints.map(point => point.value);
+      let minValue = Math.min(...values);
+      let maxValue = Math.max(...values);
+      if (minValue === maxValue) {
+        const padding = Math.abs(minValue) * 0.05 || 1;
+        minValue -= padding;
+        maxValue += padding;
+      }
+
+      for (let index = 0; index <= 2; index += 1) {
+        const y = top + ((bottom - top) / 2) * index;
+        const value = maxValue - ((maxValue - minValue) / 2) * index;
+        const gridLine = document.createElementNS(svgNamespace, "line");
+        gridLine.setAttribute("class", "chart-grid");
+        gridLine.setAttribute("x1", left);
+        gridLine.setAttribute("x2", right);
+        gridLine.setAttribute("y1", y);
+        gridLine.setAttribute("y2", y);
+        chart.appendChild(gridLine);
+
+        const label = document.createElementNS(svgNamespace, "text");
+        label.setAttribute("class", "chart-label");
+        label.setAttribute("x", left - 8);
+        label.setAttribute("y", y + 4);
+        label.setAttribute("text-anchor", "end");
+        label.textContent = value.toFixed(1);
+        chart.appendChild(label);
+      }
+
+      const pathPoints = validPoints.map(point => {
+        const x = left + ((point.timestamp - windowStart) / HISTORY_WINDOW_MS) * (right - left);
+        const y = bottom - ((point.value - minValue) / (maxValue - minValue)) * (bottom - top);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+
+      if (pathPoints.length === 1) {
+        const [cx, cy] = pathPoints[0].split(",");
+        const dot = document.createElementNS(svgNamespace, "circle");
+        dot.setAttribute("class", "chart-point");
+        dot.setAttribute("cx", cx);
+        dot.setAttribute("cy", cy);
+        dot.setAttribute("r", "3");
+        chart.appendChild(dot);
+      } else {
+        const line = document.createElementNS(svgNamespace, "polyline");
+        line.setAttribute("class", "chart-line");
+        line.setAttribute("points", pathPoints.join(" "));
+        chart.appendChild(line);
+      }
+
+      const startLabel = document.createElementNS(svgNamespace, "text");
+      startLabel.setAttribute("class", "chart-label");
+      startLabel.setAttribute("x", left);
+      startLabel.setAttribute("y", 180);
+      startLabel.textContent = new Date(windowStart).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      chart.appendChild(startLabel);
+
+      const endLabel = document.createElementNS(svgNamespace, "text");
+      endLabel.setAttribute("class", "chart-label");
+      endLabel.setAttribute("x", right);
+      endLabel.setAttribute("y", 180);
+      endLabel.setAttribute("text-anchor", "end");
+      endLabel.textContent = new Date(now).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      chart.appendChild(endLabel);
+
+      return chart;
+    }
+
+    async function loadEquipment() {
+      statusText.textContent = "Loading equipment...";
+      const res = await fetch("/api/equipment");
+      const data = await res.json();
+      if (!res.ok) {
+        statusText.textContent = "Error: " + (data.error || res.status);
+        return;
+      }
+      equipSelect.replaceChildren();
+      for (const item of data.items) {
+        const opt = document.createElement("option");
+        opt.value = item.webid;
+        opt.textContent = `${item.site} — ${item.name} (${item.template || "Asset"})`;
+        equipSelect.appendChild(opt);
+      }
+      if (data.items.length > 0) {
+        await loadTelemetry();
+      }
+    }
+
+    async function loadTelemetry() {
+      const webid = equipSelect.value;
+      if (!webid) return;
+      statusText.textContent = "Fetching telemetry...";
+      const res = await fetch(`/api/equipment/${encodeURIComponent(webid)}/telemetry?startTime=*-6h&endTime=*`);
+      const data = await res.json();
+      if (!res.ok) {
+        statusText.textContent = "Error: " + (data.error || res.status);
+        return;
+      }
+
+      cardsContainer.replaceChildren();
+      for (const attr of data.attributes) {
+        const cur = attr.current || {};
+        const recorded = attr.recorded || [];
+        const card = document.createElement("article");
+        card.className = "card";
+        addText(card, "div", "", attr.name);
+        card.firstChild.style.fontWeight = "700";
+
+        const value = document.createElement("div");
+        value.className = "val";
+        value.append(document.createTextNode(cur.Value ?? "—"));
+        if (attr.uom) {
+          const unit = document.createElement("span");
+          unit.className = "meta";
+          unit.textContent = ` ${attr.uom}`;
+          value.appendChild(unit);
+        }
+        card.appendChild(value);
+
+        addText(card, "div", "meta", `Timestamp: ${cur.Timestamp ?? "—"}`);
+        addText(card, "div", "meta", `Good: ${cur.Good ?? "—"} | Points (6h): ${recorded.length}`);
+
+        const chart = createHistoryChart(recorded, attr.name, attr.uom);
+        if (chart) {
+          card.appendChild(chart);
+        } else {
+          addText(card, "p", "empty-history", "No historical readings available for the last 6 hours.");
+        }
+        cardsContainer.appendChild(card);
+      }
+      statusText.textContent = "Updated at " + new Date().toLocaleTimeString();
+    }
+
+    equipSelect.addEventListener("change", loadTelemetry);
+    refreshBtn.addEventListener("click", loadTelemetry);
+
+    loadEquipment();
+    setInterval(loadTelemetry, 15000);
+  </script>
+</body>
+</html>
