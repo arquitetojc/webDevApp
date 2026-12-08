@@ -1,8 +1,11 @@
-# Develop a bit more
-# Jose-Claudio_Oliveira
-# 8279 Python Program
-# Algonquin College
-# Work-In-Progress
+"""
+Written by: Jose-Claudio
+Date: 07 Dec 2026
+
+CST8279 | Learning Practices
+
+MicroPython browser-controlled exercise
+"""
 
 import network
 import socket
@@ -10,8 +13,8 @@ import time
 from machine import Pin, ADC
 
 # ====================== WiFi ======================
-ssid = "Brenda 5G"
-password = "deusesued3469"
+ssid = "NETWORK_NAME"
+password = "PASSWORD"
 
 wlan = network.WLAN(network.STA_IF)
 wlan.active(True)

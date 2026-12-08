@@ -1,8 +1,10 @@
-# Blender Architecture Scene Setup
+# Blender Architecture Scene Setup Practical Exercise
 
-Python script for Blender that cleans the default scene and creates a ready-to-use architectural foundation. It generates a land plane, three reference boxes for Depth of Field testing, a camera with DOF enabled, and an HDRI lighting system with adjustable rotation.
+Blender is built around Python scripting, making automation and procedural scene generation fundamental to its architecture. Through its Python API, users can programmatically control virtually every aspect of a 3D scene, from object creation and camera configuration to materials, lighting, and rendering settings.
 
-All parameters are declared at the top of the script, making the setup fully customizable without touching the core logic.
+This project demonstrates the practical application of Blender's Python scripting capabilities through an automated architectural scene setup. The script cleans the default scene and generates a ready-to-use foundation, including a configurable land plane, three reference boxes for Depth of Field (DOF) testing, a camera with DOF enabled, and an HDRI-based lighting system with adjustable rotation.
+
+All configuration parameters are declared at the beginning of the script, allowing users to customize dimensions, positioning, camera settings, and lighting without modifying the underlying functions or core logic. This approach demonstrates how Python transforms Blender from a manual 3D modeling environment into a programmable and repeatable architectural visualization workflow.
 
 ## Features
 
@@ -23,26 +25,9 @@ All parameters are declared at the top of the script, making the setup fully cus
 - **Render Settings**  
   Configures Cycles with denoising, resolution, and AgX color management.
 
-## Technical Details
+## What is Blender
 
-- **Language**: Python 3 (Blender Python API – `bpy`)
-- **Editor**: Visual Studio Code  
-- **Operating System**: macOS  
-- **Blender Modules Used**:
-  - `bpy` – core Blender operations
-  - `mathutils.Vector` – camera positioning and orientation
-  - `math` – rotation conversion
-  - `os` – HDRI path validation
-
-## How to Use
-
-1. Open Blender.
-2. Switch to the Scripting workspace.
-3. Open or paste the script.
-4. Adjust the parameters at the top of the file as needed (land size, camera settings, HDRI path, etc.).
-5. Run the script (`Alt + P` or the Run Script button).
-
-The scene will be cleaned and rebuilt with the new architecture setup.
+Blender is a powerful, free, and open-source 3D creation platform that provides a comprehensive set of tools for the entire 3D production pipeline. It enables users to design, model, sculpt, texture, animate, simulate, render, and produce highly realistic visual content within a single environment. Its capabilities extend beyond traditional 3D modeling to include cinematic visual effects, architectural visualization, product design, motion graphics, video production, game asset development, virtual reality, and 3D printing. By integrating advanced modeling, rendering, animation, and simulation technologies, Blender offers a versatile production environment for both creative professionals and technical applications.
 
 ## Customizable Parameters
 
@@ -58,20 +43,28 @@ The scene will be cleaned and rebuilt with the new architecture setup.
 
 - The HDRI path uses Blender’s relative path syntax (`//`), so place the `.exr` file next to your `.blend` file or update the path accordingly.
 - The three colored boxes (red, green, blue) are placed along the camera’s viewing direction to clearly show the DOF effect.
-- The script is designed to be educational and modular — ideal for learning scene setup automation in Blender.
+
+## Technical Details
+
+- **Language**: Python 3.14.5
+- **IDE**: PyCharm 
+- **Operating System**: macOS  
+- **Base Software**: Blender 5.2
+- **Modules Used**:
+  - `bpy` – Blender Python API
+  - `mathutils` – Mathematical utilities for 3D operations
+  - `math, os` – Python standard library
 
 ## References
 
---to be updated before final submission--
-- CodeRivers. (n.d.) Python Scripting in Blender: Unleashing the Power of Automation. https://coderivers.org/blog/python-scripting-in-blender/
+CodeRivers. (2026, October 25). Python scripting in Blender: Unleashing the power of automation. https://coderivers.org/blog/python-scripting-in-blender/
 
-## Dependencies
+Lupiani, I. (2025). Blender scripting with Python: Automate tasks, write helper tools, and procedurally generate models in Blender 4. Apress. https://doi.org/10.1007/979-8-8688-1127-2
 
-| Name                      | Description                                                           | License             | Service |
-| ------------------------- | --------------------------------------------------------------------- | ------------------- | ------- |
-| [bonsai](https://docs.ifcopenshell.org/bonsai.html)                    | Add-on to Blender providing a graphical native IFC authoring platform | GPL-3.0-or-later    | [![Official](https://img.shields.io/badge/BonsaiBIM.org-Download-70ba35)](https://bonsaibim.org/studio.html) [![GitHub Unstable](https://img.shields.io/github/v/release/ifcopenshell/ifcopenshell?filter=bonsai-*&label=GitHub-Unstable&color=f6f8fa)](https://github.com/IfcOpenShell/IfcOpenShell/releases?q=bonsai&expanded=true) |
-| [ifcopenshell-python](https://docs.ifcopenshell.org/ifcopenshell-python.html)       | Python library for IFC manipulation                                   | LGPL-3.0-or-later\* | [![Official](https://img.shields.io/badge/IfcOpenShell.org-Download-70ba35)](https://docs.ifcopenshell.org/ifcopenshell-python/installation.html) [![GitHub](https://img.shields.io/github/v/release/ifcopenshell/ifcopenshell?filter=ifcopenshell-python-*&label=GitHub&color=f6f8fa)](https://github.com/IfcOpenShell/IfcOpenShell/releases?q=ifcopenshell-python&expanded=true) |
+PacktPublishing. (n.d.). Python scripting in Blender [Source code]. GitHub. https://github.com/PacktPublishing/Python-Scripting-in-Blender
+
+van Gumster, J. (2024). Blender all-in-one for Dummies. Wiley. https://www.dummies.com/book/technology/software/animation-software/blender/blender-all-in-one-for-dummies-301804/
 
 ---
 
-*Developed with VS Code on macOS*
+*Developed as part of the 8279 Python Program – Academic Portfolio*

@@ -6,15 +6,6 @@ This Vintage Winamp Player is an academic project developed as part of the **827
 
 The interface includes a simulated music player with playback controls, a volume adjustment slider, and an animated equalizer visualization.
 
-## Technical Details
-
-- **Language**: Python 3
-- **IDE**: PyCharm
-- **Operating System**: macOS
-- **Core Libraries**:
-  - `pygame` / `pygame-ce` – for rendering graphics, handling user input, managing the application window, and updating the display
-  - `random` – for generating animated equalizer visualization values
-
 ## Features
 
 - Retro Winamp-inspired graphical interface
@@ -24,18 +15,21 @@ The interface includes a simulated music player with playback controls, a volume
 - Shuffle and Repeat toggle controls
 - Simulated track information, bitrate, and audio frequency display
 
-**Note:** This version focuses on interface design and interaction simulation.
-
 ## Purpose
 
 This project serves as a practical exploration of:
 
 - GUI development using the Pygame library
-- Event-driven programming and mouse interaction
-- Application state management through interactive controls
 - Animation and graphical rendering within a continuous game loop
-- Coordinate-based interface design and user interaction
-- Modular programming and separation of graphical components
+
+## Technical Details
+
+- **Language**: Python 3.14.5
+- **IDE**: PyCharm
+- **Operating System**: macOS
+- **Core Libraries**:
+  - `pygame` / `pygame-ce` – for rendering graphics, handling user input, managing the application window, and updating the display
+  - `random` – for generating animated equalizer visualization values
 
 ## References
 

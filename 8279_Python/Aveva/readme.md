@@ -1,12 +1,23 @@
-# AVEVA PI Emulator
+# AVEVA PI Web API practical exercise
 
-This project is a lightweight AVEVA PI Web API & Asset Framework (AF) simulator built with Python, Flask, and SQLite. Instead of running a full AVEVA PI Server / AF environment locally, it mocks core PI Web API endpoints using an in-memory/code-defined NuGreen asset hierarchy (Ottawa and Quebec sites, Cracking Process area, boilers, compressors, and heat exchangers) and generates time-series telemetry every 15 seconds into a local SQLite database (pi_simulator.db).
+In this project I built a Dashboard that shows simulated live data from equipments in two remote locations (Ottawa and Quebec) using the pi_client page.
+This article from Shirajum M. guided me to create the emulator. The NuGreen db was adapted to canadian cities Ottawa and Quebec to get more confortable to read. To achieve this, since Aveva PI is a paid application, I used the solution described in the article described below, and the sample provided by AVEVA in their git repository.
 
-# Main reference
+## Files
 
-This article from Shirajum M. guided me to create the emulator. The NuGreen db was adapted to canadian cities Ottawa and Quebec to get more confortable to read.
-article: https://www.linkedin.com/pulse/aveva-pi-webapi-emulator-shirajum-munir-phd-ljbwc/
-repo: https://github.com/mdshirajum/--Aveva_PI_WebAPI_Emulator/tree/main
+| File | Purpose |
+| --- | --- |
+| `pi_client.py` | HTTP client used by the dashboard to call the emulator's PI Web API. |
+| `dashboard.py` | Separate Flask application that gathers equipment and telemetry for the dashboard. Runs on port `5051` by default. |
+
+## What is AVEVA PI
+
+AVEVA PI System (formerly known as the OSIsoft PI System) is an industrial operations data management platform that collects, stores, contextualizes, and visualizes real-time and historical time-series data from equipment, sensors, and control systems. It is widely used in industries like oil and gas, utilities, manufacturing, and mining to monitor asset health, spot anomalies, and improve efficiency.
+
+# AVEVA PI Simulator
+
+The AVEVA Emulator is a lightweight AVEVA PI Web API & Asset Framework (AF) simulator built with Python, Flask, and SQLite. Instead of running a full AVEVA PI Server / AF environment locally, it mocks core PI Web API endpoints using an in-memory/code-defined NuGreen asset hierarchy (Ottawa and Quebec sites, Cracking Process area, boilers, compressors, and heat exchangers) and generates time-series telemetry every 15 seconds into a local SQLite database (pi_simulator.db).
+
 
 ## Reference Repository
 
@@ -20,18 +31,6 @@ repo: https://github.com/mdshirajum/--Aveva_PI_WebAPI_Emulator/tree/main
 | `templates/index.html` | Dashboard page. Lets you select equipment, view current attribute values, and see six-hour history charts. |
 | `test_simulator.py` | Unit tests for the PI Web API emulator. |
 | `requirements.txt` | Python package dependencies. |
-
-## My Python exercise
-
-| File | Purpose |
-| --- | --- |
-| `pi_client.py` | HTTP client used by the dashboard to call the emulator's PI Web API. |
-| `dashboard.py` | Separate Flask application that gathers equipment and telemetry for the dashboard. Runs on port `5051` by default. |
-
-## City names and dashboard page
-
-For this Python exercise, the core city names were modified from the original US cities. The site names (Ottawa and Quebec) are reflected in the site hierarchy, paths, WebIDs, and PI tag names in `hierarchy.py`; `data_store.py` uses matching prefixes for generated tags, and the database stores history under those tag names.
-And the dashboard was built 
 
 ## Setup and startup
 
@@ -66,33 +65,43 @@ PI_API_URL=http://127.0.0.1:5050/piwebapi python dashboard.py
 
 Stop either server with **Ctrl+C** in its terminal. Both Flask servers use development settings and should not be exposed as production services.
 
-## Checking the setup
+## Technical Details
 
-The PI API root is <http://127.0.0.1:5050/piwebapi>. To confirm the city names returned by the emulator:
+- **Language**: Python 3.14.5
+- **IDE**: PyCharm 
+- **Operating System**: macOS  
+- **Base Software**: Aveva PI (OSIsoft PI) System
+- **Modules Used**:
+  - `flask` – Framework to create local API server
+  - `Requests`- To send HTTP requests
+  - `sqlite3` – tstn
+  - `unittest, sqlite3, os, json, math, random, threading, datetime, time, re, and urllib.parse` – Python's standard library
 
-```bash
-curl http://127.0.0.1:5050/piwebapi/databases/db_nugreen/elements
-```
+## References
 
-The response should include Ottawa and Quebec. Run the simulator tests with:
+AVEVA. (n.d.-a). AVEVA PI Web API: Getting started. AVEVA Documentation. https://docs.aveva.com/bundle/pi-web-api-reference/page/help/getting-started.html
 
-```bash
-python -m unittest -v test_simulator.py
-```
+AVEVA. (n.d.-b). Get interpolated values. AVEVA PI Web API Reference. https://docs.aveva.com/bundle/pi-web-api-reference/page/help/controllers/streamset/actions/getinterpolated.html
 
-References:
+AVEVA. (n.d.-c). Get elements query. AVEVA PI Web API Reference. https://docs.aveva.com/bundle/pi-web-api-reference/page/help/controllers/element/actions/getelementsquery.html
 
-https://docs.aveva.com/bundle/pi-web-api-reference/page/help/getting-started.html
+AVEVA. (n.d.-d). AVEVA PI samples. GitHub. https://github.com/AVEVA/AVEVA-Samples-PI-System
 
-https://docs.aveva.com/bundle/pi-web-api-reference/page/help/controllers/streamset/actions/getinterpolated.html
+Community User. (n.d.). NuGreen.xml. AVEVA Community. https://community.aveva.com/pi-square-community/f/pi-system-onboarding-hub/94730/nugreen-xml
 
-https://docs.aveva.com/bundle/pi-web-api-reference/page/help/controllers/element/actions/getelementsquery.html
+Pallets Projects. (n.d.). Welcome to Flask. Flask documentation. https://flask.palletsprojects.com/
 
-https://github.com/AVEVA/AVEVA-Samples-PI-System
+Python Software Foundation. (n.d.). os — Miscellaneous operating system interfaces. Python documentation. https://docs.python.org/3/library/os.html
 
-https://community.aveva.com/pi-square-community/f/pi-system-onboarding-hub/94730/nugreen-xml
+Shirajum, M. (n.d.). AVEVA PI WebAPI emulator [Source code]. GitHub. https://github.com/mdshirajum/--Aveva_PI_WebAPI_Emulator/tree/main
 
-https://flask.palletsprojects.com/
+Shirajum, M. (2026, June 11). AVEVA PI WebAPI emulator. LinkedIn. https://www.linkedin.com/pulse/aveva-pi-webapi-emulator-shirajum-munir-phd-ljbwc/
 
-https://docs.python.org/3/library/os.html
 
+| Name                      | Disclaimer                                                          | License             |
+| ------------------------- | --------------------------------------------------------------------- | ------------------- |
+| [AVEVA PI Emulator](https://github.com/mdshirajum/--Aveva_PI_WebAPI_Emulator/tree/main)                    | License: Not specified in the provided README. The author describes the software as an independent, open-source development tool, but no specific open-source license is identified. | Not specified    |
+
+---
+
+*Developed as part of the 8279 Python Program – Academic Portfolio*

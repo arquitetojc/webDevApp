@@ -1,6 +1,12 @@
-# Source: https://www.controleng.com/open-source-benefits-for-industrial-controllers/
+"""
+Written by: Jose-Claudio
+Date: 07 Dec 2026
 
-# window_heater.py — runs on ESP32/Pico in the window frame
+CST8279 | Final Report
+
+MicroPython Exercise
+"""
+
 import machine, onewire, ds18x20, time
 
 # --- Pins ---
