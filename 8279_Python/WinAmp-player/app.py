@@ -1,10 +1,8 @@
 """Entry point: window setup, input handling and the main loop."""
 import pygame
-
 import _theme as t
 from _player import MusicPlayer
 from _interface import Renderer
-
 
 class WinampApp:
   def __init__(self, default_folder: str = "./sample_songs"):
@@ -12,14 +10,16 @@ class WinampApp:
     pygame.mixer.init()
 
     self.screen = pygame.display.set_mode((t.WIDTH, t.HEIGHT))
-    pygame.display.set_caption("WINAMP - Pygame Edition")
+    pygame.display.set_caption("WINAMP - Python Edition")
     self.clock = pygame.time.Clock()
-
+    
+    # Calling my external codes
     self.player = MusicPlayer(default_folder)
     self.renderer = Renderer(self.screen)
 
     self.vol_hit_rect = t.VOL_TRACK_RECT.inflate(16, 20)
-
+    
+  # Volume control
   def _volume_from_x(self, x: int) -> float:
     return (x - t.VOL_TRACK_RECT.x) / t.VOL_TRACK_RECT.width
 
@@ -62,7 +62,7 @@ class WinampApp:
         elif event.type == pygame.MOUSEMOTION and dragging_volume:
           self.player.set_volume(self._volume_from_x(event.pos[0]))
 
-      # Auto-advance when a song finishes naturally
+      # Play next song on the folder
       if self.player.track_finished():
         self.player.next_track()
 
@@ -74,7 +74,6 @@ class WinampApp:
     pygame.mixer.music.stop()
     pygame.mixer.quit()
     pygame.quit()
-
 
 if __name__ == "__main__":
   WinampApp(default_folder="./sample_songs").run()
