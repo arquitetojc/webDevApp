@@ -1,10 +1,12 @@
-"""Colors, sizes and layout rectangles for the Winamp-style player."""
+"""
+This draw the interface
+"""
 import pygame
 
 WIDTH, HEIGHT = 550, 265
 FPS = 30
 
-# Classic Winamp-inspired dark gunmetal & neon green/gold palette
+# Interface
 BG_OUTER = (55, 57, 66)
 PANEL_DARK = (34, 35, 42)
 SCREEN_BG = (14, 18, 16)
@@ -32,9 +34,11 @@ VOL_TRACK_RECT = pygame.Rect(272, 127, 130, 8)
 PROG_RECT = pygame.Rect(28, 162, WIDTH - 56, 12)
 SHUFFLE_RECT = pygame.Rect(400, 192, 118, 34)
 
-# Transport buttons: Prev, Play, Pause, Stop, Next
+# Player bottons: Prev, Play, Pause, Stop, Next
 TRANSPORT_LABELS = ["|<", ">", "||", "[]", ">|"]
 _BTN_W, _BTN_H, _GAP, _START_X = 46, 34, 8, 28
+
+# Tuple the bottons
 TRANSPORT_BTNS: list[tuple[str, pygame.Rect]] = [
     (lbl, pygame.Rect(_START_X + i * (_BTN_W + _GAP), 192, _BTN_W, _BTN_H))
     for i, lbl in enumerate(TRANSPORT_LABELS)
