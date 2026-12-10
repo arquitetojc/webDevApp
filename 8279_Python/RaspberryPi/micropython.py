@@ -16,9 +16,9 @@ RELAY_PIN = 5
 # --- Settings ---
 TEMP_ON_C   = 2.0     # turn heater ON when temp drops below this
 TEMP_OFF_C  = 5.0     # turn heater OFF when temp rises above this
-MAX_ON_SEC  = 1800    # fail-safe: never stay on longer than 30 min
+MAX_ON_SEC  = 1800
 READ_EVERY  = 5       # seconds between reads
-SENSOR_MIN  = -30.0   # sanity bounds — outside = sensor fault
+SENSOR_MIN  = -30.0
 SENSOR_MAX  = 60.0
 
 # --- Setup ---
@@ -50,11 +50,10 @@ while True:
         t = read_temp()
     except Exception as e:
         print("Sensor error:", e)
-        heater(False)          # fail safe: switch off
+        heater(False)
         time.sleep(READ_EVERY)
         continue
 
-    # Sensor sanity check
     if not (SENSOR_MIN < t < SENSOR_MAX):
         print("Implausible temp:", t, "-> heater OFF")
         heater(False)
@@ -63,15 +62,9 @@ while True:
 
     print("Temp: {:.1f} C  Heater: {}".format(t, "ON" if heater_on else "OFF"))
 
-    # Hysteresis control
     if not heater_on and t < TEMP_ON_C:
         heater(True)
     elif heater_on and t > TEMP_OFF_C:
-        heater(False)
-
-    # Fail-safe max-on time
-    if heater_on and (time.time() - on_since) > MAX_ON_SEC:
-        print("Max-on time reached -> forcing OFF")
         heater(False)
 
     time.sleep(READ_EVERY)
