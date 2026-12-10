@@ -1,10 +1,12 @@
-"""Playback logic: track list, transport controls, volume, shuffle."""
+"""
+The player brain.
+"""
 from pathlib import Path
 import random
 import pygame
 
 class MusicPlayer:
-  """Holds playback state. Requires pygame.mixer to be initialized."""
+  """Requires pygame.mixer to be initialized."""
 
   def __init__(self, default_folder: str = "./sample_songs"):
     self.tracks: list[Path] = []
@@ -17,6 +19,8 @@ class MusicPlayer:
 
     self.load_folder(default_folder, silent=True)
 
+  # https://www.geeksforgeeks.org/python/python-property-decorator-property/
+  # The @property decorator
   @property
   def is_active(self) -> bool:
     return self.is_playing and not self.is_paused
